@@ -12,17 +12,20 @@ public class SpawnManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
-            animalIndex = Random.Range(0, animalPrefabs.Length);
-            Vector3 spawnPos = new(
-                Random.Range(-spawnRangeX, spawnRangeX),
-                transform.position.y,
-                transform.position.z
-            );
-            Instantiate(
-                animalPrefabs[animalIndex],
-                spawnPos,
-                animalPrefabs[animalIndex].transform.rotation
-            );
+            SpawnAnimal();
         }
+    }
+
+    private void SpawnAnimal()
+    {
+        animalIndex = Random.Range(0, animalPrefabs.Length);
+        Vector3 spawnPos = new(
+            Random.Range(-spawnRangeX, spawnRangeX),
+            transform.position.y,
+            transform.position.z);
+        Instantiate(
+            animalPrefabs[animalIndex], 
+            spawnPos, 
+            animalPrefabs[animalIndex].transform.rotation);
     }
 }
